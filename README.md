@@ -119,3 +119,14 @@ python main.py
 ```
 
 Al finalizar, el archivo procesado quedará disponible en `data/processed/taxis_clean.parquet` (excluido del control de versiones mediante `.gitignore` junto con el CSV crudo para mantener el repositorio liviano).
+
+---
+
+## Resultados Reales de Ejecución (Benchmark)
+
+| Métrica | Antes (Por Defecto / CSV) | Después (Optimizado / Parquet) | Impacto |
+| :--- | :---: | :---: | :---: |
+| **Consumo de RAM** | 1.349,3 KB | 311,1 KB | **-76,9 %** |
+| **Peso en disco** | 849,0 KB | 203,5 KB | **-76,0 %** |
+| **Valores nulos** | 186 celdas | 0 celdas | **-100 %** |
+| **Dimensiones finales** | 6.433 x 14 | 6.433 x 15 | +1 feature derivada |
